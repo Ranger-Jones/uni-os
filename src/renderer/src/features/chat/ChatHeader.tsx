@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Select } from '../../components/ui/Input'
 import { api } from '../../lib/api'
-import { modelFor, type LlmProvider } from '@core/settings'
+import { modelFor, type LlmProvider } from '@core/domain/llm'
 import { useActiveSemester, useCourses, useSettings } from '../../lib/queries'
 
 export interface NewChatOptions {

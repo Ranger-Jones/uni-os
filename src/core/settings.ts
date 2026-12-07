@@ -2,8 +2,9 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { defaultMascot, type MascotSettings } from './domain/mascot'
+import type { LlmProvider } from './domain/llm'
 
-export type LlmProvider = 'anthropic' | 'openai' | 'local'
+export { modelFor, type LlmProvider } from './domain/llm'
 
 export interface SyncSettings {
   url: string
@@ -56,9 +57,6 @@ export const defaultSettings = (): Settings => ({
 })
 
 /** Model configured for a provider. */
-export const modelFor = (s: Settings, provider: LlmProvider): string =>
-  provider === 'anthropic' ? s.anthropicModel : provider === 'openai' ? s.openaiModel : s.localModel
-
 type Env = Record<string, string | undefined>
 
 /** Per-OS application data root (what Electron calls appData). */
