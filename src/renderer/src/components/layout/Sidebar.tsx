@@ -27,6 +27,7 @@ import { SemesterDialog } from '../../features/courses/SemesterDialog'
 import { PageTree } from '../../features/pages/PageTree'
 import { UpdateCenter } from '../../features/update/UpdateCenter'
 import { SyncIndicator } from '../../features/sync/SyncIndicator'
+import { PomodoroTimer } from '../../features/pomodoro/PomodoroTimer'
 import { usePageActions } from '../../features/pages/usePageActions'
 import { confirm } from '../ui/confirm'
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '../ui/Menu'
@@ -224,12 +225,15 @@ export function Sidebar() {
       <UpdateCenter />
       <div className="border-t border-line px-2 py-2">
         <SyncIndicator />
-        <Link to="/settings">
-          <SidebarRow active={path.startsWith('/settings')}>
-            <Settings size={15} className="text-muted" />
-            Settings
-          </SidebarRow>
-        </Link>
+        <div className="flex items-center gap-1">
+          <Link to="/settings" className="min-w-0 flex-1">
+            <SidebarRow active={path.startsWith('/settings')}>
+              <Settings size={15} className="text-muted" />
+              Settings
+            </SidebarRow>
+          </Link>
+          <PomodoroTimer />
+        </div>
       </div>
 
       <SemesterDialog
